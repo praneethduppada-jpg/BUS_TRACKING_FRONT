@@ -36,7 +36,7 @@ const SeatSelection: React.FC = () => {
   const dispatch = useDispatch();
   
   const { selectedBus } = useSelector((state: RootState) => state.bus);
-  const { selectedSeats, passengerDetails, totalAmount } = useSelector((state: RootState) => state.booking);
+  const { selectedSeats, passengerDetails, totalAmount, selectedBus: bookingSelectedBus } = useSelector((state: RootState) => state.booking);
   const { user } = useSelector((state: RootState) => state.auth);
 
   const [currentStep, setCurrentStep] = useState<'seats' | 'passenger' | 'payment'>('seats');
@@ -122,39 +122,24 @@ const SeatSelection: React.FC = () => {
     dispatch(updatePassengerDetail({ index, details: { [field]: value } }));
   };
 
-  const handleBooking = () => {
-    // Validate passenger details
-    const isValid = passengerDetails.every(p => p.name.trim() && p.age >= 1 && p.age <= 100);
-    
-    if (!isValid) {
-      toast.error('Please fill all passenger details');
+  const handleContinueToPayment = () => {
+    if (selectedSeats.length === 0) {
+      toast.error('Please select at least one seat');
       return;
     }
 
-    const booking = {
-      id: `booking-${Date.now()}`,
-      busId: selectedBus!.id,
-      userId: user?.id || 'guest',
-      bookingDate: new Date().toISOString(),
-      journeyDate: new Date().toISOString(),
-      passengers: passengerDetails,
-      totalAmount,
-      status: 'confirmed' as const,
-      paymentStatus: 'paid' as const,
-      busDetails: {
-        busNumber: selectedBus!.busNumber,
-        serviceName: selectedBus!.serviceName,
-        route: selectedBus!.route,
-        departureTime: selectedBus!.departureTime,
-        arrivalTime: selectedBus!.arrivalTime,
-      },
-      seatNumbers: selectedSeats,
-      pnr: `PNR${Date.now().toString().slice(-8)}`
-    };
+    if (passengerDetails.length !== selectedSeats.length) {
+      toast.error('Please fill passenger details for all selected seats');
+      return;
+    }
 
-    dispatch(confirmBooking(booking));
-    toast.success('Booking confirmed successfully!');
-    navigate('/my-bookings');
+    if (!user) {
+      toast.error('Please login to continue');
+      navigate('/login?redirect=payment');
+      return;
+    }
+
+    navigate('/payment');
   };
 
   const getSeatIcon = (seat: SeatLayout) => {
@@ -444,10 +429,10 @@ const SeatSelection: React.FC = () => {
                       Back to Seats
                     </Button>
                     <Button
-                      onClick={handleBooking}
+                      onClick={handleContinueToPayment}
                       className="flex-1 btn-hero"
                     >
-                      Confirm Booking
+                      Continue to Payment
                     </Button>
                   </div>
                 </CardContent>

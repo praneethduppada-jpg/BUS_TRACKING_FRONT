@@ -159,6 +159,42 @@
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
+  /* Bus Animation Keyframes */
+  @keyframes bus-entrance {
+    0% {
+      transform: translateX(-200px) scale(0.8);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    50% {
+      transform: translateX(0) scale(1);
+    }
+    100% {
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @keyframes smoke {
+    0%, 100% {
+      opacity: 0;
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: translateY(-10px) scale(1.2);
+    }
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 
 @layer base {
@@ -320,6 +356,18 @@
   
   .animate-bus-move {
     animation: bus-move 20s linear infinite;
+  }
+  
+  .animate-bus-entrance {
+    animation: bus-entrance 4s ease-out;
+  }
+  
+  .animate-smoke {
+    animation: smoke 2s ease-in-out infinite;
+  }
+  
+  .animate-spin-slow {
+    animation: spin-slow 2s linear infinite;
   }
   
   /* Custom Utility Classes */

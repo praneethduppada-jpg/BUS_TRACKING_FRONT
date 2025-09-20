@@ -33,20 +33,28 @@ const Login: React.FC = () => {
       dispatch(loginSuccess(mockUser));
       toast.success(`Welcome back, ${mockUser.name}!`);
       
-      // Navigate based on role
-      switch (role) {
-        case 'passenger':
-          navigate('/');
-          break;
-        case 'conductor_driver':
-          navigate('/staff');
-          break;
-        case 'admin':
-          navigate('/admin');
-          break;
-        case 'municipal':
-          navigate('/municipal');
-          break;
+      // Check if coming from payment flow
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirectTo = urlParams.get('redirect');
+      
+      if (redirectTo === 'payment') {
+        navigate('/payment');
+      } else {
+        // Navigate based on role
+        switch (role) {
+          case 'passenger':
+            navigate('/');
+            break;
+          case 'conductor_driver':
+            navigate('/staff');
+            break;
+          case 'admin':
+            navigate('/admin');
+            break;
+          case 'municipal':
+            navigate('/municipal');
+            break;
+        }
       }
       
       setLoading(false);

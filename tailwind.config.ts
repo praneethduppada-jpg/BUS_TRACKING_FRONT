@@ -104,6 +104,13 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "bus-move": "bus-move 8s linear infinite",
+        "bus-entrance": "bus-entrance 4s ease-out",
+        "smoke": "smoke 2s ease-in-out infinite",
+        "spin-slow": "spin-slow 2s linear infinite",
+        "slide-in-up": "slide-in-up 0.6s ease-out",
+        "scale-in": "scale-in 0.4s ease-out",
+        "float": "float 6s ease-in-out infinite",
       },
     },
   },

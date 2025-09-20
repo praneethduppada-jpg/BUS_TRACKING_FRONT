@@ -37,6 +37,7 @@ interface BookingState {
   bookingHistory: Booking[];
   selectedSeats: string[];
   passengerDetails: PassengerDetails[];
+  selectedBus: any | null;
   totalAmount: number;
   loading: boolean;
 }
@@ -46,6 +47,7 @@ const initialState: BookingState = {
   bookingHistory: [],
   selectedSeats: [],
   passengerDetails: [],
+  selectedBus: null,
   totalAmount: 0,
   loading: false,
 };
@@ -96,6 +98,9 @@ const bookingSlice = createSlice({
     setBookingHistory: (state, action: PayloadAction<Booking[]>) => {
       state.bookingHistory = action.payload;
     },
+    setSelectedBus: (state, action: PayloadAction<any>) => {
+      state.selectedBus = action.payload;
+    },
     setLoading: (state, action: PayloadAction<boolean>) => {
       state.loading = action.payload;
     },
@@ -110,6 +115,7 @@ export const {
   setPassengerDetails,
   updatePassengerDetail,
   setTotalAmount,
+  setSelectedBus,
   confirmBooking,
   setBookingHistory,
   setLoading,
