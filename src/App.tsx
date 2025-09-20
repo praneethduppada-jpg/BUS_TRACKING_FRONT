@@ -9,7 +9,7 @@ import { store } from "./store";
 import { ThemeProvider } from "./components/providers/ThemeProvider";
 import { Header } from "./components/common/Header";
 import { Footer } from "./components/common/Footer";
-import { SplashScreen } from "./components/common/SplashScreen";
+import { ModernLoadingAnimation } from "./components/common/ModernLoadingAnimation";
 
 // Pages
 import Index from "./pages/Index";
@@ -41,7 +41,7 @@ const App = () => {
             <Toaster />
             <Sonner />
             {showSplash ? (
-              <SplashScreen onComplete={handleSplashComplete} />
+              <ModernLoadingAnimation onComplete={handleSplashComplete} />
             ) : (
               <BrowserRouter>
                 <div className="min-h-screen flex flex-col bg-background text-foreground">
