@@ -1,0 +1,12 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Play, Square, AlertTriangle } from 'lucide-react';
+const StaffDashboard = () => {
+    const [tripStatus, setTripStatus] = useState('not_started');
+    return (_jsx("div", { className: "container py-8", children: _jsxs("div", { className: "max-w-2xl mx-auto", children: [_jsx("h1", { className: "text-3xl font-bold text-gradient mb-8 text-center", children: "Driver Dashboard" }), _jsxs(Card, { className: "card-bus mb-6", children: [_jsx(CardHeader, { children: _jsx(CardTitle, { children: "Today's Trip" }) }), _jsxs(CardContent, { className: "space-y-4", children: [_jsxs("div", { className: "flex items-center justify-between", children: [_jsx("span", { children: "Route:" }), _jsx("span", { className: "font-semibold", children: "HYDERABAD \u2192 Vijayawada" })] }), _jsxs("div", { className: "flex items-center justify-between", children: [_jsx("span", { children: "Bus Number:" }), _jsx("span", { className: "font-mono", children: "AP39Z9999" })] }), _jsxs("div", { className: "flex items-center justify-between", children: [_jsx("span", { children: "Departure:" }), _jsx("span", { children: "06:00 AM" })] }), _jsxs("div", { className: "flex items-center justify-between", children: [_jsx("span", { children: "Status:" }), _jsx(Badge, { className: tripStatus === 'in_progress' ? 'bg-success' : 'bg-warning', children: tripStatus === 'not_started' ? 'Ready to Start' :
+                                                tripStatus === 'in_progress' ? 'In Progress' : 'Completed' })] })] })] }), _jsxs("div", { className: "space-y-4", children: [tripStatus === 'not_started' && (_jsxs(Button, { onClick: () => setTripStatus('in_progress'), className: "w-full h-16 text-lg btn-hero", children: [_jsx(Play, { className: "mr-2 h-6 w-6" }), "Start Trip"] })), tripStatus === 'in_progress' && (_jsxs(Button, { onClick: () => setTripStatus('completed'), className: "w-full h-16 text-lg bg-destructive hover:bg-destructive/90", children: [_jsx(Square, { className: "mr-2 h-6 w-6" }), "End Trip"] })), _jsxs(Button, { variant: "outline", className: "w-full h-12 text-base", children: [_jsx(AlertTriangle, { className: "mr-2 h-5 w-5" }), "Report Issue"] })] })] }) }));
+};
+export default StaffDashboard;

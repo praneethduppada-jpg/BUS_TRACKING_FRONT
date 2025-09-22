@@ -1,0 +1,33 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useState } from 'react';
+import { Provider } from 'react-redux';
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { store } from "./store";
+import { ThemeProvider } from "./components/providers/ThemeProvider";
+import { Header } from "./components/common/Header";
+import { Footer } from "./components/common/Footer";
+import { ModernLoadingAnimation } from "./components/common/ModernLoadingAnimation";
+import Index from "./pages/Index";
+import SearchResults from "./pages/SearchResults";
+import SeatSelection from "./pages/SeatSelection";
+import BusTracking from "./pages/BusTracking";
+import Login from "./pages/Login";
+import MyBookings from "./pages/MyBookings";
+import PaymentMethod from "./pages/PaymentMethod";
+import StaffDashboard from "./pages/StaffDashboard";
+import AdminDashboard from "./pages/AdminDashboard";
+import MunicipalDashboard from "./pages/MunicipalDashboard";
+import NotFound from "./pages/NotFound";
+const queryClient = new QueryClient();
+const App = () => {
+    const [showSplash, setShowSplash] = useState(true);
+    const handleSplashComplete = () => {
+        setShowSplash(false);
+    };
+    return (_jsx(Provider, { store: store, children: _jsx(QueryClientProvider, { client: queryClient, children: _jsx(ThemeProvider, { defaultTheme: "system", storageKey: "bus-tracker-theme", children: _jsxs(TooltipProvider, { children: [_jsx(Toaster, {}), _jsx(Sonner, {}), showSplash ? (_jsx(ModernLoadingAnimation, { onComplete: handleSplashComplete })) : (_jsx(BrowserRouter, { children: _jsxs("div", { className: "min-h-screen flex flex-col bg-background text-foreground", children: [_jsx(Header, {}), _jsx("main", { className: "flex-1", children: _jsxs(Routes, { children: [_jsx(Route, { path: "/", element: _jsx(Index, {}) }), _jsx(Route, { path: "/search", element: _jsx(SearchResults, {}) }), _jsx(Route, { path: "/seat-selection/:busId", element: _jsx(SeatSelection, {}) }), _jsx(Route, { path: "/track", element: _jsx(BusTracking, {}) }), _jsx(Route, { path: "/login", element: _jsx(Login, {}) }), _jsx(Route, { path: "/payment", element: _jsx(PaymentMethod, {}) }), _jsx(Route, { path: "/my-bookings", element: _jsx(MyBookings, {}) }), _jsx(Route, { path: "/staff", element: _jsx(StaffDashboard, {}) }), _jsx(Route, { path: "/admin", element: _jsx(AdminDashboard, {}) }), _jsx(Route, { path: "/municipal", element: _jsx(MunicipalDashboard, {}) }), _jsx(Route, { path: "*", element: _jsx(NotFound, {}) })] }) }), _jsx(Footer, {})] }) }))] }) }) }) }));
+};
+export default App;
